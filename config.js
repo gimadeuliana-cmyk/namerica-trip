@@ -1,7 +1,6 @@
-// Firebase에서 복사한 값을 아래 따옴표 안에 넣으세요.
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyDWKe6HjiiedHa3JhxrIHTpKGsQ9DOUvi8",
+  authDomain: "namerica-trip.firebaseapp.com",
+  projectId: "namerica-trip",
+  appId: "1:1047902974185:web:3c768d211168b0a6694078"
 };
