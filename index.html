@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>남미 여행</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#12607a">
+<style>
+/* 레이아웃: 직물 줄무늬 띠 + 탭 + 한 단 목록 */
+:root{--bg:#f3f6f7;--card:#fff;--ink:#15262e;--mute:#5d727b;--line:#d5e0e4;--lake:#12607a;--on:#fff;--pink:#b8306a;--sun:#e4a11b;
+--head:'Gowun Dodum',sans-serif;--body:'IBM Plex Sans KR',system-ui,sans-serif;--diary:'Gowun Batang',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e191e;--card:#162429;--ink:#e6eff2;--mute:#95abb3;--line:#2b3e45;--lake:#64bdd6;--on:#0e191e;--pink:#f07aab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e191e;--card:#162429;--ink:#e6eff2;--mute:#95abb3;--line:#2b3e45;--lake:#64bdd6;--on:#0e191e;--pink:#f07aab;color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+.stripe{height:10px;background:linear-gradient(90deg,var(--pink) 0 22%,var(--sun) 0 34%,var(--lake) 0 60%,var(--ink) 0 64%,var(--sun) 0 72%,var(--pink) 0 80%,var(--lake) 0)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 48px}
+claude-header{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.35}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+.mute{color:var(--mute);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.main{background:var(--lake);border-color:var(--lake);color:var(--on);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:12px 0 16px}
+nav a{padding:8px 10px;text-decoration:none;color:var(--mute)}
+nav a[aria-current]{color:var(--lake);border-bottom:3px solid var(--lake);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.day{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.day b{font-family:var(--head);font-weight:400;font-size:19px;color:var(--lake)}
+section{margin-top:28px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.tag.no{border-color:var(--pink);color:var(--pink);font-weight:600}
+.money{font-variant-numeric:tabular-nums;font-weight:600}
+a{color:var(--lake)}
+textarea.diary{font-family:var(--diary);min-height:130px;line-height:1.9}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(520px,94vw);max-height:90vh;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form label{font-size:13px;color:var(--mute);min-width:0}form label.wide,form .wide{grid-column:1/-1}
+.note{border:1px solid var(--sun);border-radius:8px;padding:10px 12px;margin-top:10px}
+.thumb{display:block;width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:12px}figure{margin:0;min-width:0;font-size:12px}.big{display:block;width:100%;height:200px;object-fit:cover;border-radius:8px}
+</style></head><body>
+<div class="stripe"></div>
+<div class="wrap">
+<h1>아빠와 남미 여행</h1>
+<div class="mute" id="period"></div>
+<div class="note" id="note" hidden></div>
+<nav><a href="#overview">전체 일정</a><a href="#cost">비용</a><a href="#diary">일기</a></nav>
+<main id="main">불러오는 중입니다.</main>
+</div>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
